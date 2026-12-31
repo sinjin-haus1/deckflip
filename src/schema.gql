@@ -1,0 +1,231 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Account {
+  _id: ID!
+  businessName: String!
+  createdAt: DateTime!
+  deckSpecialty: String!
+  email: String!
+  updatedAt: DateTime!
+}
+
+enum AccountStatus {
+  CONNECTED
+  REVOKED
+}
+
+enum AspectRatio {
+  R1_1
+  R9_16
+  R16_9
+}
+
+type AuthResponse {
+  account: Account!
+  token: String!
+}
+
+type CheckoutSession {
+  sessionId: String!
+  url: String!
+}
+
+input ConnectSocialInput {
+  accessToken: String!
+  platform: Platform!
+  refreshToken: String
+  username: String
+}
+
+input CreateDeckJobInput {
+  afterImageUrl: String
+  beforeImageUrl: String
+  deckMaterial: DeckMaterial!
+  deckStyle: DeckStyle!
+  description: String
+  jobType: JobType!
+  location: String
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type DeckJob {
+  _id: ID!
+  accountId: String!
+  afterImageUrl: String
+  beforeImageUrl: String
+  createdAt: DateTime!
+  deckMaterial: DeckMaterial!
+  deckStyle: DeckStyle!
+  description: String
+  jobType: JobType!
+  location: String
+  updatedAt: DateTime!
+}
+
+enum DeckMaterial {
+  CEDAR
+  COMPOSITE
+  IPEX
+  METAL
+  PRESSURE_TREATED
+  PVC
+}
+
+enum DeckStyle {
+  COMMERCIAL
+  COVERED
+  MULTI_LEVEL
+  SMALL_PATIO
+  TWO_TIER
+  WRAPAROUND
+}
+
+input GenerateVideoInput {
+  afterImageUrl: String!
+  aspectRatio: AspectRatio!
+  beforeImageUrl: String!
+  deckJobId: String
+  narrationScript: String
+  style: VideoStyle!
+}
+
+enum JobType {
+  ADD_ON
+  BUILD
+  CUSTOM_DESIGN
+  REBUILD
+  REPAIR
+  RESURFACE
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+type Mutation {
+  billingPortalUrl: String!
+  cancelSubscription: String!
+  connectSocial(input: ConnectSocialInput!): SocialAccount!
+  createCheckoutSession(tier: PlanTier!): CheckoutSession!
+  createDeckJob(input: CreateDeckJobInput!): DeckJob!
+  generateVideo(input: GenerateVideoInput!): Video!
+  login(input: LoginInput!): AuthResponse!
+  postVideo(platform: Platform!, videoId: ID!): PostVideoResponse!
+  register(input: RegisterInput!): AuthResponse!
+  stripeWebhook: Boolean!
+}
+
+type Plan {
+  apiAccess: Boolean!
+  autoPosting: Boolean!
+  features: [String!]!
+  monthlyVideoQuota: Float!
+  name: String!
+  priceMonthly: Float!
+  seats: Float!
+  tier: PlanTier!
+}
+
+enum PlanTier {
+  PRO
+  STARTER
+  TEAM
+}
+
+enum Platform {
+  INSTAGRAM
+  TIKTOK
+  YOUTUBE
+}
+
+type PostVideoResponse {
+  postUrl: String!
+  success: Boolean!
+}
+
+type Query {
+  deckJob(id: ID!): DeckJob
+  me: Account!
+  myDeckJobs: [DeckJob!]!
+  myQuota: QuotaStatus!
+  mySocialAccounts: [SocialAccount!]!
+  mySubscription: Subscription!
+  myVideos: [Video!]!
+  plans: [Plan!]!
+  video(id: ID!): Video
+}
+
+type QuotaStatus {
+  allowed: Boolean!
+  limit: Float!
+  tier: PlanTier!
+  used: Float!
+}
+
+input RegisterInput {
+  businessName: String!
+  deckSpecialty: String!
+  email: String!
+  password: String!
+}
+
+type SocialAccount {
+  _id: ID!
+  accessToken: String
+  accountId: String!
+  createdAt: DateTime!
+  platform: Platform!
+  refreshToken: String
+  status: AccountStatus!
+  updatedAt: DateTime!
+  username: String
+}
+
+type Subscription {
+  _id: ID!
+  accountId: String!
+  active: Boolean!
+  currentPeriodEnd: DateTime!
+  status: String!
+  stripeCustomerId: String!
+  stripeSubscriptionId: String!
+  tier: PlanTier!
+  videosUsedThisPeriod: Float!
+}
+
+type Video {
+  _id: ID!
+  accountId: String!
+  aspectRatio: AspectRatio!
+  createdAt: DateTime!
+  deckJobId: String
+  errorMessage: String
+  narrationUrl: String
+  outputUrl: String
+  status: VideoStatus!
+  style: VideoStyle!
+  updatedAt: DateTime!
+}
+
+enum VideoStatus {
+  COMPLETED
+  FAILED
+  GENERATING
+  PENDING
+}
+
+enum VideoStyle {
+  BEFORE_AFTER
+  DECK_REVEAL
+  DRONE_TRANSFORM
+  FRAMING_DETAIL
+  FULL_PROJECT_REVEAL
+  OUTDOOR_LIVING
+}

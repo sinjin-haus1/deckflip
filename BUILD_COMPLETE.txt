@@ -1,0 +1,8 @@
+DeckFlip Build Complete
+
+Backend: ~/Documents/git/deckflip/
+Frontend: ~/Documents/git/deckflip/frontend/
+Stack: NestJS + MongoDB + GraphQL + FFmpeg + TTS + Cloudinary | Next.js + Material UI
+Repo: https://github.com/sinjin-haus1/deckflip
+Trello: pending (DOING on Autowork board)
+Verified: tsc --noEmit PASS | Jest 19/19 PASS | e2e register->job->video->completed PASS | next build (9 routes) PASS
